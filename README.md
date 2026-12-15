@@ -1,71 +1,69 @@
 # Murmur
 
-Murmur is a voice dictation and meeting-notes app for the Mac that runs entirely on your machine. Hold a key, speak, let go, and clean text lands in whatever app you are typing in. Speech recognition and text cleanup run locally, so no audio or transcript is sent to a cloud AI.
+Murmur is a voice dictation and meeting notes app for the Mac. Everything runs on your own machine. You hold a key, talk, let go, and clean text appears in whatever app you are typing in. The speech recognition and the text cleanup both run locally, so your audio and your words are not sent to a cloud AI.
 
-It is a personal project: the source is public, but Murmur is not published as a downloadable app and does not take outside contributions.
+This is a personal project. The code is public, but Murmur is not released as a download and I do not take outside contributions.
 
-<!-- Screenshot: add a picture of the Hub or the Bar here, for example ![The Murmur Hub](docs/images/hub.png) -->
+## What it can do
 
-## What it does
+- **Push to talk.** Hold Right Option (the default key), speak, then release. Murmur turns your speech into text with Whisper, takes out the "um"s and stutters, fixes the punctuation, and pastes the result into the app you are in.
+- **Different style for each app.** Email, messages and code each get their own style. In an editor or terminal, saying "camel case user id" gives you `userId`, and "dash dash help" gives you `--help`.
+- **Dictionary, snippets and memory.** Teach it names and special words. Save short phrases that expand into longer text. Keep small facts it can use when it cleans up your text.
+- **Rewrite and Instruct mode.** Select some text and rewrite it with a saved instruction, or hold a key and describe what you want written. Murmur only writes a draft. It never sends anything for you.
+- **Meeting notes.** The Notetaker records your mic and the sound from your Mac, writes the transcript on your machine, and makes a summary, a task list and notes you can search. You can also ask questions across your old meetings.
+- **Scratchpad, history and insights.** A window for free writing, a searchable list of everything you dictated, and daily counts of words and time saved.
+- **Connectors (optional).** Google Calendar, Outlook calendar, Gmail, Slack, Notion, Linear, GitHub, Zoom and Fireflies can add context to your meetings. They are off until you set them up with your own OAuth app.
+- **Local MCP server (optional).** It is off by default. If you turn it on, AI apps on the same Mac can read your meeting notes.
+- **Privacy controls.** Choose how long things are kept, export or delete by category, or switch on strict local mode, which blocks all network use.
 
-- **Push-to-talk dictation.** Hold Right Option (by default), speak, release. Murmur transcribes on-device with Whisper large-v3 turbo, removes fillers and stutters, fixes punctuation with a small local language model, and pastes the result into the focused app.
-- **Styles per app.** Dictation adapts to the app in front: email, work and personal messages, or code. In editors and terminals, spoken syntax such as "camel case user id" or "dash dash help" becomes `userId` and `--help`.
-- **Dictionary, snippets and memory.** Teach it names and terms, save phrases that expand into longer text, and store short facts the cleanup model can use.
-- **Rewrites and Instruct Mode.** Reshape selected text with saved instructions, or hold a key and describe what you want written to get a draft. Murmur only drafts; it never sends anything for you.
-- **Meeting notes.** The Notetaker records your microphone and the Mac's audio, transcribes the meeting locally, and builds a summary, tasks and searchable notes. You can ask questions across past meetings.
-- **Scratchpad, history and insights.** A notes window for free writing, a searchable history of dictations, and daily counts of words and time saved.
-- **Optional connectors.** Google Calendar, Outlook calendar, Gmail, Slack, Notion, Linear, GitHub, Zoom and Fireflies can feed meeting context. They need your own OAuth app and are off until you set them up.
-- **Local MCP server.** Off by default. When turned on, AI apps on the same Mac can read your meeting notes.
-- **Privacy controls.** Retention settings, export and delete by category, and a strict local mode that blocks all network use.
+## Where it stands
 
-## Status
-
-Pre-alpha. The features above are built and covered by about 2,800 automated tests, but much of it has not been tried by anyone other than the owner. Expect rough edges.
+Early stage. All of the features above are built and covered by about 2,800 automated tests. But so far almost nobody except me has tried them in the real app, so expect rough edges. The connectors have never been signed in to a real account yet.
 
 ## Run it
 
-### Requirements
+What you need:
 
-- A Mac with Apple silicon, running macOS 13 or later
-- Node.js 22.18 or later, with npm
-- Xcode or the Swift toolchain, to build the native helper
+- A Mac with Apple silicon, on macOS 13 or newer
+- Node.js 22 or newer (with npm)
+- Xcode or the Swift toolchain, to build the helper
 - About 4 GB of free disk space for the speech and cleanup models
 
-### Steps
+Then:
 
 ```bash
 git clone https://github.com/tirthfx/murmur.git
 cd murmur
 npm install
-npm run build:helper     # build the Swift helper (hotkeys, audio, speech)
-npm run model:download   # download the speech and cleanup models (checked by SHA-256)
-npm run dev              # start Murmur
+npm run build:helper     # builds the Swift helper (hotkeys, audio, speech)
+npm run model:download   # downloads the models and checks each one with SHA-256
+npm run dev              # starts Murmur
 ```
 
-The first `npm run dev` also downloads the Electron binary. On first launch, the setup window asks for Microphone, Accessibility and Input Monitoring permissions, then lets you try a dictation in a test box. You can skip the model download in the terminal and start it from that setup window instead.
+The first `npm run dev` also downloads Electron, so it takes a bit longer. On first launch a setup window asks for three permissions: Microphone, Accessibility and Input Monitoring. After that you can try a dictation in a test box. If you skip the model download in the terminal, you can start it from this setup window instead.
 
-To build a standalone app instead, run `npm run build:helper` and then `npm run package`. The app is written to `apps/desktop/out/`.
+To make a normal app instead, run `npm run build:helper`, then `npm run package`. The app ends up in `apps/desktop/out/`.
 
-### Checks
+## Checks
 
 ```bash
 npm run lint && npm run format:check && npm run typecheck && npm test
 ```
 
-These run on any platform. The Swift helper's own tests need a Mac: `npm run test:helper`.
+These work on any computer. The tests for the Swift helper only run on a Mac: `npm run test:helper`.
 
-## How it is built
+## How it is put together
 
-| Path                | Purpose                                                                 |
-| ------------------- | ----------------------------------------------------------------------- |
-| `apps/desktop`      | Electron app (Electron Forge, Vite, TypeScript, React)                  |
-| `native/helper-mac` | Swift helper for hotkeys, text context, paste, audio capture and speech |
-| `packages/shared`   | Shared types and the protocol between the app and the helper            |
-| `docs/`             | Technical documentation, one file per feature                           |
-| `scripts/`          | Model download, smoke test and benchmarks for the local models          |
+| Folder | What is in it |
+| --- | --- |
+| `apps/desktop` | The Electron app (Electron Forge, Vite, TypeScript, React) |
+| `native/helper-mac` | The Swift helper: hotkeys, reading text context, pasting, recording audio, speech |
+| `packages/shared` | Types and the message format shared by the app and the helper |
+| `docs/` | One short doc for each feature |
+| `scripts/` | Model download, smoke test and speed tests for the local models |
 
-The Electron app starts the Swift helper as a child process and talks to it with newline-delimited JSON. Data is kept in a local SQLite database.
+The Electron app starts the Swift helper as a child process and they talk to each other with one JSON message per line. Your data is stored in a local SQLite database on your Mac.
 
 ## Project rules
 
-[CLAUDE.md](CLAUDE.md) holds the project rules, architecture, workflow and definition of done.
+[CLAUDE.md](CLAUDE.md) has the project rules, the architecture, how I work and what "done" means.
