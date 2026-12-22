@@ -354,18 +354,20 @@ export function ConnectorsPage() {
                     label={state.enabled ? "On" : "Off"}
                   />
                 </HStack>
-                <Text size="sm" color="secondary">
-                  {state.feature.detail}
-                </Text>
-                {state.reason ? <Text size="sm">{state.reason}</Text> : null}
-                {state.feature.built ? (
-                  <Switch
-                    label={`Use ${state.feature.name.toLowerCase()}`}
-                    isLabelHidden
-                    value={!view.featuresOff?.includes(state.feature.id)}
-                    onChange={(on) => void switchFeature(state.feature.id, on)}
-                  />
-                ) : null}
+                <VStack gap={1}>
+                  <Text size="sm" color="secondary">
+                    {state.feature.detail}
+                  </Text>
+                  {state.reason ? <Text size="sm">{state.reason}</Text> : null}
+                  {state.feature.built ? (
+                    <Switch
+                      label={`Use ${state.feature.name.toLowerCase()}`}
+                      isLabelHidden
+                      value={!view.featuresOff?.includes(state.feature.id)}
+                      onChange={(on) => void switchFeature(state.feature.id, on)}
+                    />
+                  ) : null}
+                </VStack>
               </li>
             ))}
           </ul>
