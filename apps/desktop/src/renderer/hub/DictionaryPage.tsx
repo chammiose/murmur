@@ -190,7 +190,7 @@ export function DictionaryPage() {
               isOptional
               value={draft.replacement}
               onChange={(replacement) => setDraft({ ...draft, replacement })}
-              placeholder="Leave empty to keep the spelling"
+              placeholder="Same spelling"
             />
           </HStack>
           <HStack gap={4} wrap="wrap">

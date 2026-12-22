@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
+import { HStack } from "@astryxdesign/core/HStack";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Switch } from "@astryxdesign/core/Switch";
 import { Text } from "@astryxdesign/core/Text";
@@ -81,8 +82,10 @@ export function ExtensionsPage() {
           return (
             <li key={action.id} aria-label={action.name} className="hub-task">
               <VStack gap={1}>
-                <Text weight="semibold">{action.name}</Text>
-                <Badge variant={state.variant} label={state.label} />
+                <HStack gap={2} align="center" wrap="wrap">
+                  <Text weight="semibold">{action.name}</Text>
+                  <Badge variant={state.variant} label={state.label} />
+                </HStack>
                 <Text size="sm" color="secondary">
                   {action.description}
                 </Text>
@@ -96,7 +99,8 @@ export function ExtensionsPage() {
                 <Text size="sm" color="secondary">
                   You always click to confirm it.
                 </Text>
-                {action.status.reason ? (
+                {/* An off action's reason sends people to this page, and its switch is right below. */}
+                {action.status.reason && action.status.state !== "off" ? (
                   <Text size="sm" color="secondary">
                     {action.status.reason}
                   </Text>

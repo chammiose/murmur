@@ -907,20 +907,20 @@ export function NotetakerPage() {
         <div className="hub-notetaker">
           <section aria-label="Meetings">
             <VStack gap={2}>
-              <HStack gap={2} align="end" wrap="wrap">
-                <Selector
-                  label="Folder"
-                  value={folderFilter}
-                  options={[
-                    { value: "all", label: "All meetings" },
-                    { value: INBOX, label: "Inbox" },
-                    ...folders.map((folder) => ({
-                      value: folder.id,
-                      label: `${folder.name} (${folder.meetings})`,
-                    })),
-                  ]}
-                  onChange={setFolderFilter}
-                />
+              <Selector
+                label="Folder"
+                value={folderFilter}
+                options={[
+                  { value: "all", label: "All meetings" },
+                  { value: INBOX, label: "Inbox" },
+                  ...folders.map((folder) => ({
+                    value: folder.id,
+                    label: `${folder.name} (${folder.meetings})`,
+                  })),
+                ]}
+                onChange={setFolderFilter}
+              />
+              <HStack gap={2} wrap="wrap">
                 <Button
                   size="sm"
                   variant="ghost"
